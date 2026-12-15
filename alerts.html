@@ -1,3 +1,0 @@
-{% extends "base.html" %}{% block page_heading %}Alertes & conseils{% endblock %}{% block content %}
-<div class="page-title"><div><h1>Alertes & conseils</h1><p>Surveillance automatique des stocks et des dates d'expiration.</p></div></div>
-{% for title,p,level in alerts %}<div class="panel alert-card"><span class="pill {{ level }}">{{ title }}</span><div><b>{{ p.name }}</b><small>Stock : {{ p.quantity }} · Minimum : {{ p.minimum }} · Expiration : {{ p.expiry or 'Non renseignée' }}</small></div><a class="text-link" href="{{ url_for('product_form',pid=p.id) }}">Voir / modifier</a></div>{% else %}<div class="panel empty">Aucune alerte détectée. Tout est en ordre !</div>{% endfor %}{% endblock %}
