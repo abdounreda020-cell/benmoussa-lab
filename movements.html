@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block page_heading %}Mouvements de stock{% endblock %}{% block content %}
+<div class="page-title"><div><h1>Mouvements de stock</h1><p>Enregistrez les entrées et sorties de produits.</p></div></div>
+<form method="post" class="panel movement-form"><h2>Nouveau mouvement</h2><div class="form-grid">
+<label>Produit<select name="product_id" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} (stock : {{ p.quantity }})</option>{% endfor %}</select></label>
+<label>Type<select name="movement"><option>Entrée</option><option>Sortie</option></select></label>
+<label>Quantité<input type="number" name="quantity" min="1" required></label><label>Note<input name="note" placeholder="Note facultative"></label></div><button class="btn primary" {% if not products %}disabled{% endif %}>Enregistrer le mouvement</button></form>
+<div class="panel table-wrap"><table><thead><tr><th>Produit</th><th>Mouvement</th><th>Quantité</th><th>Date</th><th>Note</th></tr></thead><tbody>{% for m in movements %}<tr><td>{{ m.product_name }}</td><td><span class="pill {% if m.movement=='Entrée' %}success{% else %}warning{% endif %}">{{ m.movement }}</span></td><td>{{ m.quantity }}</td><td>{{ m.movement_date }}</td><td>{{ m.note or '—' }}</td></tr>{% else %}<tr><td colspan="5" class="empty">Aucun mouvement.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

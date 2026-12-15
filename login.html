@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Connexion | BENMOUSSA LAB{% endblock %}
+{% block login_content %}<div class="login-wrap"><form class="login-card" method="post">
+<div class="login-logo">✚</div><h1>BENMOUSSA LAB</h1><p>LABORATORY STOCK MANAGEMENT</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<label>Nom d'utilisateur</label><input name="username" required placeholder="admin">
+<label>Mot de passe</label><input type="password" name="password" required placeholder="••••••">
+<button class="btn primary full">Se connecter</button><small class="login-foot">BENMOUSSA-2026 · Gestion de laboratoire</small>
+</form></div>{% endblock %}
