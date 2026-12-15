@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block page_heading %}{{ 'Modifier le produit' if product else 'Ajouter un produit' }}{% endblock %}{% block content %}
+<div class="page-title"><div><h1>{{ 'Modifier le produit' if product else 'Nouveau produit' }}</h1><p>Complétez les informations du produit.</p></div><a class="btn light" href="{{ url_for('products') }}">← Retour</a></div>
+<form class="panel form-panel" method="post"><div class="form-grid">
+<label>Nom du produit *<input name="name" required value="{{ product.name if product else '' }}"></label>
+<label>Référence / Code<input name="reference" value="{{ product.reference if product else '' }}"></label>
+<label>Catégorie<input name="category" value="{{ product.category if product else '' }}"></label>
+<label>Prix (DH)<input type="number" min="0" step="0.01" name="price" value="{{ product.price if product else '0' }}"></label>
+<label>Quantité<input type="number" min="0" name="quantity" value="{{ product.quantity if product else '0' }}"></label>
+<label>Stock minimum<input type="number" min="0" name="minimum" value="{{ product.minimum if product else '0' }}"></label>
+<label>Unité<input name="unit" placeholder="Boîte, pièce..." value="{{ product.unit if product else '' }}"></label>
+<label>Date d'expiration<input type="date" name="expiry" value="{{ product.expiry if product else '' }}"></label>
+<label>Statut<select name="status"><option {% if not product or product.status=='Active' %}selected{% endif %}>Active</option><option {% if product and product.status=='Inactive' %}selected{% endif %}>Inactive</option></select></label>
+</div><div class="form-actions"><button class="btn primary">Enregistrer</button><a class="btn light" href="{{ url_for('products') }}">Annuler</a></div></form>{% endblock %}
